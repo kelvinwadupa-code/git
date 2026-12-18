@@ -1,0 +1,47 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f2d69a;--cream:#fffaf0;--navy:#071b2d}
+html{scroll-behavior:smooth}
+body{color:var(--cream);background:var(--navy);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+.topbar{position:absolute;z-index:5;top:0;left:0;width:100%;padding:25px clamp(20px,6vw,84px);display:flex;align-items:center;justify-content:space-between}
+.brand{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.year-label{color:rgba(255,255,255,.8);font-size:12px;letter-spacing:2px}
+.year-label i{color:var(--gold);font-style:normal;padding:0 7px}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(5,25,48,.15) 0%,rgba(5,25,48,.25) 50%,rgba(5,25,48,.45) 100%),linear-gradient(90deg,rgba(4,20,38,.38),rgba(4,20,38,.08) 70%),url("../assets/images/background-natal.webp") center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 20%,rgba(3,17,31,.2) 100%)}
+.sky-glow{position:fixed;z-index:2;width:240px;height:240px;top:-140px;left:50%;transform:translateX(-50%);border-radius:50%;background:rgba(255,218,145,.16);filter:blur(65px);pointer-events:none}
+.hero-content{width:min(760px,90%);text-align:center;padding:130px 0 90px;position:relative;z-index:3}
+.eyebrow{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:3px;line-height:1.8}
+.star{color:#ffe7a8;font-size:34px;margin:22px 0 10px;text-shadow:0 0 24px rgba(255,225,160,.9);animation:starPulse 3s ease-in-out infinite}
+h1,.prayer h2,footer h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{font-size:clamp(58px,10vw,104px);line-height:.88;letter-spacing:-2px;text-shadow:0 4px 28px rgba(0,0,0,.22)}
+h1 span{color:var(--gold);font-style:italic}
+.date{margin-top:25px;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.gold-line{width:62px;height:1px;background:var(--gold);margin:27px auto;opacity:.9}
+.message{max-width:590px;margin:0 auto;color:rgba(255,255,255,.94);font-size:clamp(14px,1.7vw,16px);line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.new-year{margin-top:27px;display:grid;gap:5px}
+.new-year span{font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.8)}
+.new-year strong{color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,5vw,43px);font-weight:600}
+.scroll-link{display:inline-flex;flex-direction:column;gap:7px;margin-top:36px;color:rgba(255,255,255,.8);text-decoration:none;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.scroll-link span{color:var(--gold);font-size:22px;animation:arrowDown 1.8s infinite}
+.image-note{position:absolute;bottom:22px;right:clamp(18px,5vw,65px);z-index:3;color:rgba(255,255,255,.75);font-size:10px;letter-spacing:1px}
+.prayer{position:relative;padding:110px 24px;background:radial-gradient(ellipse at 50% 0%,rgba(39,75,98,.38),transparent 65%),#071b2d;text-align:center}
+.prayer-inner{max-width:700px;margin:auto}
+.prayer h2{margin:20px 0;font-size:clamp(42px,7vw,68px);line-height:.98}
+.prayer h2 em{color:var(--gold);font-weight:500}
+.prayer-inner>p:not(.eyebrow){color:rgba(255,255,255,.75);font-size:15px;line-height:2}
+.prayer-mark{color:var(--gold);font-size:30px;margin-top:28px}
+footer{padding:55px 20px 45px;text-align:center;background:#041321;border-top:1px solid rgba(242,214,154,.16)}
+.footer-star{color:var(--gold);font-size:22px;margin-bottom:12px}
+footer p{color:rgba(255,255,255,.65);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+footer h2{color:var(--gold);font-size:clamp(25px,5vw,38px);margin:9px 0 16px}
+footer small{color:rgba(255,255,255,.42);font-size:10px;letter-spacing:1px}
+.snow{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-15px;color:rgba(255,255,255,.8);text-shadow:0 0 8px rgba(255,255,255,.8);animation:snowfall linear infinite}
+.reveal{opacity:0;transform:translateY(18px);animation:revealIn 1s ease forwards}
+.eyebrow.reveal{animation-delay:.15s}h1.reveal{animation-delay:.35s}.date.reveal{animation-delay:.55s}.gold-line.reveal{animation-delay:.7s}.message.reveal{animation-delay:.85s}.new-year.reveal{animation-delay:1s}.scroll-link.reveal{animation-delay:1.2s}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes revealIn{to{opacity:1;transform:translateY(0)}}
+@keyframes starPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes arrowDown{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(max-width:600px){.topbar{padding:19px 20px}.hero{background-position:center}.hero-content{padding:115px 0 75px}.eyebrow{font-size:9px;letter-spacing:2px}.message{max-width:440px;line-height:1.75}.image-note{left:0;right:0;text-align:center;bottom:13px;font-size:9px}.prayer{padding:80px 23px}.prayer-inner>p:not(.eyebrow){font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
